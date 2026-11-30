@@ -11,7 +11,7 @@
 </div>
 
 # Do Grão à Xícara com Inteligência Artificial para Prever Cafés Excelentes e Mostrar ao Produtor o que Mais Pesa na Qualidade da Bebida
-Projeto final do Bootcamp de Aprendizado de Máquina da LAMIA. O objetivo é classificar cafés arábica como excelentes (84 pontos ou mais na prova de xícara) usando apenas o que se sabe antes da prova, e mostrar com SHAP o que pesou na decisão do modelo.
+Projeto final do Bootcamp de Aprendizado de Máquina da LAMIA. O objetivo é classificar cafés arábica como excelentes 84 pontos ou mais na prova de xícara usando apenas o que se sabe antes da prova, e mostrar com SHAP o que pesou na decisão do modelo.
 
 ---
 
@@ -25,11 +25,11 @@ Projeto final do Bootcamp de Aprendizado de Máquina da LAMIA. O objetivo é cla
 
 ## ☕ Sobre o projeto
 
-O projeto treina modelos que classificam cafés arábica em **bebida excelente** (84 pontos ou mais na prova de xícara) ou **não excelente**, usando só o que se sabe **antes** da prova: país, região, variedade, altitude, método de processamento, umidade e defeitos do grão.
+O projeto treina modelos que classificam cafés arábica em bebida excelente 84 pontos ou mais na prova de xícara ou não excelente, usando só o que se sabe antes da prova: país, região, variedade, altitude, método de processamento, umidade e defeitos do grão.
 
-**Tese:** a IA pode funcionar como uma triagem para o produtor, apontando quais lotes têm mais chance de serem excelentes e quais fatores pesaram nessa sugestão. Quem dá a nota oficial continua sendo o provador (Q-grader).
+**Tese:** a IA pode funcionar como uma triagem para o produtor, apontando quais lotes têm mais chance de serem excelentes e quais fatores pesaram nessa sugestão. Quem dá a nota oficial continua sendo o provador.
 
-**Centro da entrega:** o **SHAP**, que mostra quais fatores levaram o modelo a cada sugestão. A comparação entre os três experimentos (modelos clássicos com PCA, rede neural com *embeddings* e modelos de árvores) é o caminho até ele.
+**Centro da entrega:** o SHAP, que mostra quais fatores levaram o modelo a cada sugestão. A comparação entre os três experimentos modelos clássicos com PCA, rede neural com embeddings e modelos de árvores é o caminho até ele.
 
 **Aviso:** a estimativa do modelo **não substitui** a prova de xícara.
 
@@ -40,7 +40,6 @@ O projeto treina modelos que classificam cafés arábica em **bebida excelente**
 Teran, E. (2024). *Enhancement of Coffee Quality Attributes by Combining Processing Methods and Varieties*. **Beverages**, 10(1), 10. [DOI: 10.3390/beverages10010010](https://doi.org/10.3390/beverages10010010)
 
 O artigo estudou a mesma base, a do Coffee Quality Institute, com estatística clássica. Ele mostrou, por exemplo, que a Etiópia tem as maiores notas e que variedade e processamento mudam o resultado, mas descreve os grupos e não prevê a nota de um café novo.
-
 Este projeto faz a mesma pergunta com aprendizado de máquina e usa o SHAP para mostrar, em cada previsão, o que pesou. Depois, os fatores encontrados são comparados com o que o artigo concluiu.
 
 ---
