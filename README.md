@@ -48,6 +48,5 @@ Este projeto faz a mesma pergunta com aprendizado de máquina e usa o SHAP para 
 ## Base de dados utilizada
 
 **Coffee Quality Database**, uma base pública com avaliações de cafés arábica feitas pelo Coffee Quality Institute (CQI). As páginas de avaliação foram copiadas em janeiro de 2018 e a base foi publicada no GitHub e no Kaggle. É a mesma base usada no artigo de referência, e foi utilizado o arquivo arábica já limpo.
-Cada linha é um lote de café avaliado e a resposta vem da nota total da prova de xícara (de 59,8 a 90,6). A nota é transformada em sim ou não: **84 ou mais vira "excelente"** e abaixo disso vira "não excelente". Como só cerca de 20% dos cafés são excelentes, a base é desbalanceada.
 - Descrição das colunas: [github.com/jldbc/coffee-quality-database](https://github.com/jldbc/coffee-quality-database)
-- Mesma base no Kaggle: [Coffee Quality Database from CQI](https://www.kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi)
+- Base no Kaggle: [Coffee Quality Database from CQI](https://www.kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi)
