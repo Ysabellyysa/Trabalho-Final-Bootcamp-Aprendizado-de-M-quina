@@ -27,11 +27,7 @@ Projeto final do Bootcamp de Aprendizado de Máquina da LAMIA. O objetivo é cla
 
 O projeto treina modelos que classificam cafés arábica em bebida excelente 84 pontos ou mais na prova de xícara ou não excelente, usando só o que se sabe antes da prova: país, região, variedade, altitude, método de processamento, umidade e defeitos do grão.
 
-**Tese:** a IA pode funcionar como uma triagem para o produtor, apontando quais lotes têm mais chance de serem excelentes e quais fatores pesaram nessa sugestão. Quem dá a nota oficial continua sendo o provador.
-
-**Centro da entrega:** o SHAP, que mostra quais fatores levaram o modelo a cada sugestão. A comparação entre os três experimentos modelos clássicos com PCA, rede neural com embeddings e modelos de árvores é o caminho até ele.
-
-**Aviso:** a estimativa do modelo **não substitui** a prova de xícara.
+**Tese:** a IA pode funcionar como uma triagem para o produtor, apontando quais lotes têm mais chance de serem excelentes e quais fatores pesaram nessa sugestão. Quem dá a nota oficial continua sendo o provador. A estimativa do modelo **não substitui** a prova de xícara.
 
 ---
 
