@@ -2,10 +2,9 @@
 
 <img src="imagens/cafe.gif" alt="Café sendo coado" width="500">
 
-<br>
-
 </div>
-# ☕ Do Grão à Xícara com IA
+
+## Do Grão à Xícara com Inteligência Artificial para Prever Cafés Excelentes e Mostrar ao Produtor o que Mais Pesa na Qualidade da Bebida 
 
 **Prevendo cafés excelentes e mostrando ao produtor o que mais pesa na qualidade da bebida**
 
