@@ -56,14 +56,14 @@ Comparação dos experimentos na validação (AUC média):
 ## Estrutura do repositório
 
 ```
-├── Projeto_cafe_final.ipynb   # notebook com todo o código, da análise ao teste final
-├── imagens/                   # gráficos gerados pelo notebook
+├── Projeto_cafe_final.ipynb   
+├── imagens/                   
 ├── modelos/
-│   ├── random_forest_cafe.joblib   # modelo final treinado
-│   └── info_modelo.json            # corte de decisão, colunas usadas e resultados
-├── Relatorio.pdf              # relatório final do projeto
-├── pitch.mp4                  # vídeo do pitch
-├── requirements.txt           # bibliotecas necessárias
+│   ├── random_forest_cafe.joblib  
+│   └── info_modelo.json            
+├── Relatorio.pdf         
+├── pitch.mp4                 
+├── requirements.txt           
 └── README.md
 ```
 
