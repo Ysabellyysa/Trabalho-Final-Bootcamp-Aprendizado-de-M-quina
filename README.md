@@ -4,44 +4,168 @@
 
 <br>
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![SHAP](https://img.shields.io/badge/SHAP-7B5EA7?style=for-the-badge)
-
 </div>
+# ☕ Do Grão à Xícara com IA
 
-# Do Grão à Xícara com Inteligência Artificial para Prever Cafés Excelentes e Mostrar ao Produtor o que Mais Pesa na Qualidade da Bebida
-Projeto final do Bootcamp de Aprendizado de Máquina da LAMIA. O objetivo é classificar cafés arábica como excelentes 84 pontos ou mais na prova de xícara usando apenas o que se sabe antes da prova, e mostrar com SHAP o que pesou na decisão do modelo.
+**Prevendo cafés excelentes e mostrando ao produtor o que mais pesa na qualidade da bebida**
 
----
+Projeto final do Bootcamp de Aprendizado de Máquina do **Lamia**  
+Autora: **Marya Ysabella Colatino de Souza**
 
-## Sumário
-
-- [Sobre o projeto](#-sobre-o-projeto)
-- [Artigo de referência](#-artigo-de-referência)
-- [Base de dados utilizada](#-base-de-dados-utilizada)
+> **Aviso:** este modelo é uma **triagem** para ajudar o produtor a decidir quais lotes mandar primeiro para a prova de xícara. A estimativa **não substitui a prova nem o provador certificado**.
 
 ---
 
-## ☕ Sobre o projeto
+## Sobre o projeto
 
-O projeto treina modelos que classificam cafés arábica em bebida excelente 84 pontos ou mais na prova de xícara ou não excelente, usando só o que se sabe antes da prova: país, região, variedade, altitude, método de processamento, umidade e defeitos do grão.
+Só se sabe se um lote de café é excelente (nota **84 ou mais** na prova de xícara) depois da prova, que é cara, demorada e exige um provador certificado. O produtor não sabe antes quais lotes têm mais chance nem o que mais pesa na nota.
 
-**Tese:** a IA pode funcionar como uma triagem para o produtor, apontando quais lotes têm mais chance de serem excelentes e quais fatores pesaram nessa sugestão. Quem dá a nota oficial continua sendo o provador. A estimativa do modelo **não substitui** a prova de xícara.
+Este projeto treina um modelo que usa **só o que se sabe antes da prova** (país, variedade, método de processamento, cor, altitude, umidade e defeitos do grão) e, para cada lote, mostra:
 
----
+- a **chance de ser excelente**;
+- a **sugestão**: provar primeiro ou deixar com prioridade menor;
+- os **fatores que mais pesaram** na sugestão, explicados com **SHAP**;
+- o **aviso** de que a estimativa não substitui a prova de xícara.
 
-## Artigo de referência
+## Resultados
 
-Teran, E. (2024). *Enhancement of Coffee Quality Attributes by Combining Processing Methods and Varieties*. **Beverages**, 10(1), 10. [DOI: 10.3390/beverages10010010](https://doi.org/10.3390/beverages10010010)
+Resultados do melhor modelo (**Random Forest**) no conjunto de teste, que foi usado uma única vez:
 
-O artigo estudou a mesma base, a do Coffee Quality Institute, com estatística clássica. Ele mostrou, por exemplo, que a Etiópia tem as maiores notas e que variedade e processamento mudam o resultado, mas descreve os grupos e não prevê a nota de um café novo.
-Este projeto faz a mesma pergunta com aprendizado de máquina e usa o SHAP para mostrar, em cada previsão, o que pesou. Depois, os fatores encontrados são comparados com o que o artigo concluiu.
+| Métrica | Meta | Resultado | Intervalo de 95% (bootstrap) | Atingiu? |
+|---|---|---|---|---|
+| ROC-AUC | ≥ 0,75 | **0,777** | 0,68 a 0,86 | ✅ |
+| F1-macro | ≥ 0,65 | **0,662** | 0,58 a 0,73 | ✅ |
+| Recall (excelente) | ≥ 0,60 | **0,583** | 0,41 a 0,75 | ❌ (ficou a 1 café da meta) |
+| SHAP: fatores de cultivo/grão no top 5 | ≥ 3 de 5 | **4 de 5** | – | ✅ |
 
----
+**Na prática:** provando primeiro os lotes com maior chance, o produtor encontra **18 dos 36 excelentes com só 20% das provas**, 2,5 vezes mais do que provando ao acaso.
 
-## Base de dados utilizada
+Outros resultados:
 
-**Coffee Quality Database**, uma base pública com avaliações de cafés arábica feitas pelo Coffee Quality Institute (CQI). As páginas de avaliação foram copiadas em janeiro de 2018 e a base foi publicada no GitHub e no Kaggle. É a mesma base usada no artigo de referência, e foi utilizado o arquivo arábica já limpo.
-- Descrição das colunas: [github.com/jldbc/coffee-quality-database](https://github.com/jldbc/coffee-quality-database)
-- Base no Kaggle: [Coffee Quality Database from CQI](https://www.kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi)
+- **Teste no Brasil:** os 132 cafés brasileiros ficaram fora do treino. Neles, a AUC foi de **0,744**.
+- **Peso do país:** um modelo só com o país chega a AUC de 0,708. Sem o país, a AUC cai de 0,734 para 0,698.
+- **Vazamento de dados:** com as notas sensoriais (aroma, sabor, acidez…), a AUC vai a 1,000, porque a nota total é a soma delas. Por isso essas notas ficaram de fora.
+
+Comparação dos experimentos na validação (AUC média):
+
+| Experimento | Melhor modelo | AUC |
+|---|---|---|
+| E1 – Modelos clássicos (Regressão Logística, KNN, Árvore, SVM) | Regressão Logística | 0,711 |
+| E2 – Redes neurais (MLP e rede com Embedding, em Keras) | MLP simples | 0,695 |
+| E3 – Árvores (Random Forest e XGBoost, com GridSearchCV) | **Random Forest** | **0,737** |
+
+## Estrutura do repositório
+
+```
+├── Projeto_cafe_final.ipynb   # notebook com todo o código, da análise ao teste final
+├── imagens/                   # gráficos gerados pelo notebook
+├── modelos/
+│   ├── random_forest_cafe.joblib   # modelo final treinado
+│   └── info_modelo.json            # corte de decisão, colunas usadas e resultados
+├── Relatorio.pdf              # relatório final do projeto
+├── pitch.mp4                  # vídeo do pitch
+├── requirements.txt           # bibliotecas necessárias
+└── README.md
+```
+
+## Base de dados
+
+**Coffee Quality Database**, com avaliações de cafés arábica feitas pelo Coffee Quality Institute (coletadas em janeiro de 2018).
+
+- 1.311 cafés de 36 países, dos quais 258 (cerca de 20%) são excelentes.
+- Arquivo usado: `arabica_data_cleaned.csv`.
+- Repositório da base e descrição das colunas: https://github.com/jldbc/coffee-quality-database
+- Base no Kaggle: https://www.kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi
+
+O notebook lê a base direto do GitHub, então não precisa baixar nada:
+
+```python
+url = "https://raw.githubusercontent.com/jldbc/coffee-quality-database/master/data/arabica_data_cleaned.csv"
+```
+
+## Como usar
+
+### Opção 1: Google Colab (mais fácil)
+
+1. Abra o [Google Colab](https://colab.research.google.com/) e vá em **Arquivo > Abrir notebook > GitHub**.
+2. Cole o link deste repositório e abra o `Projeto_cafe_final.ipynb`.
+3. Vá em **Ambiente de execução > Executar tudo**.
+
+Não precisa de GPU. O notebook roda inteiro em poucos minutos.
+
+### Opção 2: no seu computador
+
+```bash
+# 1. Clone o repositório
+git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
+cd SEU-REPOSITORIO
+
+# 2. (Opcional) Crie um ambiente virtual
+python -m venv venv
+source venv/bin/activate        # no Windows: venv\Scripts\activate
+
+# 3. Instale as bibliotecas
+pip install -r requirements.txt
+
+# 4. Abra o notebook
+jupyter notebook Projeto_cafe_final.ipynb
+```
+
+### Usar o modelo já treinado (sem treinar de novo)
+
+```python
+import json
+import joblib
+import pandas as pd
+
+modelo = joblib.load("modelos/random_forest_cafe.joblib")
+info = json.load(open("modelos/info_modelo.json", encoding="utf-8"))
+
+cafe = pd.DataFrame([{
+    "Country.of.Origin": "Ethiopia",
+    "Variety": "Other",
+    "Processing.Method": "Washed / Wet",
+    "Color": "Green",
+    "altitude_mean_meters": 1900,
+    "Moisture": 0.10,
+    "Category.One.Defects": 0,
+    "Category.Two.Defects": 2,
+    "Quakers": 0,
+}])
+
+chance = modelo.predict_proba(cafe)[0, 1]
+print(f"Chance de ser excelente: {chance:.0%}")
+print("Sugestão:", "provar primeiro" if chance >= info["corte"] else "prioridade menor na fila")
+print("Aviso: esta estimativa não substitui a prova de xícara.")
+```
+
+No notebook, a função `avaliar_cafe()` faz o mesmo e ainda mostra os fatores do SHAP que mais pesaram para aquele lote.
+
+## Como o projeto foi feito
+
+1. **Montagem da base:** seleção só das colunas conhecidas antes da prova. A nota total vira a resposta: 1 se for 84 ou mais, 0 se não for.
+2. **Tratamento:**
+   - remoção do café com nota 0 e do café sem país;
+   - nomes padronizados;
+   - 24 altitudes impossíveis (acima de 4.000 m ou abaixo de 100 m) transformadas em faltantes;
+   - faltantes preenchidos dentro do pipeline: mediana nos números e "Desconhecido" no texto;
+   - categorias com menos de 20 cafés agrupadas num grupo "raro";
+   - one-hot nas categorias e StandardScaler nos números.
+3. **Divisão:** os 132 cafés do Brasil foram separados como teste extra. Os outros 1.177 foram divididos em 70% treino, 15% validação e 15% teste, mantendo a proporção de excelentes, com validação cruzada de 5 partes no treino.
+4. **Treino:** três grupos de modelos (E1, E2, E3), com `class_weight` para o desbalanceamento.
+5. **Escolha:** o modelo foi escolhido pela ROC-AUC na validação. O corte de decisão (0,45) foi o de maior F1-macro entre os que mantinham recall ≥ 0,60.
+6. **Teste final:** o Random Forest foi treinado de novo com treino e validação juntos e avaliado no teste uma única vez.
+7. **Análise:** SHAP, bootstrap, teste no Brasil, versões com e sem país, demonstração do vazamento, árvore rasa com regras simples e comparação com o artigo de referência.
+
+## ⚠️ Limitações
+
+- **Base pequena e antiga:** são só 1.311 cafés, de 2018, e o teste tem só 36 excelentes. Por isso os intervalos de confiança são largos.
+- **O país ainda pesa muito:** um modelo só com o país já chega a AUC de 0,708.
+- **Valores faltantes:** de 11% a 20% em cor, altitude, variedade e processamento, tratados como "Desconhecido".
+- **Países novos:** no Brasil a ordenação funcionou (AUC 0,744), mas o corte de 0,45 gerou muitos alarmes falsos. Para um país novo, o corte precisaria ser ajustado.
+- O modelo é uma **triagem** e **não substitui a prova de xícara**.
+
+## 📚 Referências
+
+- Teran, E. (2024). *Enhancement of Coffee Quality Attributes by Combining Processing Methods and Varieties.* Beverages, 10(1), 10. https://doi.org/10.3390/beverages10010010
+- Coffee Quality Database (Coffee Quality Institute, 2018): https://github.com/jldbc/coffee-quality-database
