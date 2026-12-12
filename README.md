@@ -4,14 +4,14 @@
 
 </div>
 
-## Do Grão à Xícara com Inteligência Artificial para Prever Cafés Excelentes e Mostrar ao Produtor o que Mais Pesa na Qualidade da Bebida 
-
-**Prevendo cafés excelentes e mostrando ao produtor o que mais pesa na qualidade da bebida**
+## Do Grão à Xícara com Inteligência Artificial para Prever Cafés Excelentes e Mostrar ao Produtor o que Mais Pesa na Qualidade da Bebida
 
 Projeto final do Bootcamp de Aprendizado de Máquina do **Lamia**  
 Autora: **Marya Ysabella Colatino de Souza**
 
-> **Aviso:** este modelo é uma **triagem** para ajudar o produtor a decidir quais lotes mandar primeiro para a prova de xícara. A estimativa **não substitui a prova nem o provador certificado**.
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Ysabellyysa/Trabalho-Final-Bootcamp-Aprendizado-de-M-quina/blob/main/notebook%20projeto/Projeto_cafe_final.ipynb)
+
+> ⚠️ **Aviso:** este modelo é uma **triagem** para ajudar o produtor a decidir quais lotes mandar primeiro para a prova de xícara. A estimativa **não substitui a prova nem o provador certificado**.
 
 ---
 
@@ -26,6 +26,13 @@ Este projeto treina um modelo que usa **só o que se sabe antes da prova** (paí
 - os **fatores que mais pesaram** na sugestão, explicados com **SHAP**;
 - o **aviso** de que a estimativa não substitui a prova de xícara.
 
+## Pitch, relatório e slides
+
+-  **Vídeo do pitch (2:58):** [Docs/Pitch - Do Grao a Xicara com IA.mp4](Docs/Pitch%20-%20Do%20Grao%20a%20Xicara%20com%20IA.mp4)
+- **Relatório:** [Docs/Relatório 29 - Trabalho Final do Bootcamp](Docs/Relat%C3%B3rio%2029%20-%20Trabalho%20Final%20do%20Bootcamp%3A%20monte%20voc%C3%AA%20mesmo%20%28III%29.pdf)
+- **Slides:** [Docs/Slides café.pdf](Docs/Slides%20caf%C3%A9.pdf)
+- **Notebook:** [notebook projeto/Projeto_cafe_final.ipynb](notebook%20projeto/Projeto_cafe_final.ipynb)
+
 ## Resultados
 
 Resultados do melhor modelo (**Random Forest**) no conjunto de teste, que foi usado uma única vez:
@@ -38,6 +45,11 @@ Resultados do melhor modelo (**Random Forest**) no conjunto de teste, que foi us
 | SHAP: fatores de cultivo/grão no top 5 | ≥ 3 de 5 | **4 de 5** | – | ✅ |
 
 **Na prática:** provando primeiro os lotes com maior chance, o produtor encontra **18 dos 36 excelentes com só 20% das provas**, 2,5 vezes mais do que provando ao acaso.
+
+<div align="center">
+<img src="imagens/09_ganho_triagem.png" alt="Ganho da triagem no teste" width="420">
+<img src="imagens/07_matriz_confusao.png" alt="Matriz de confusão no teste" width="380">
+</div>
 
 Outros resultados:
 
@@ -53,17 +65,28 @@ Comparação dos experimentos na validação (AUC média):
 | E2 – Redes neurais (MLP e rede com Embedding, em Keras) | MLP simples | 0,695 |
 | E3 – Árvores (Random Forest e XGBoost, com GridSearchCV) | **Random Forest** | **0,737** |
 
+O que mais pesou nas previsões (SHAP na validação):
+
+<div align="center">
+<img src="imagens/06_shap_validacao.png" alt="Importância dos fatores pelo SHAP" width="480">
+</div>
+
 ## Estrutura do repositório
 
 ```
-├── Projeto_cafe_final.ipynb   
-├── imagens/                   
+├── notebook projeto/
+│   └── Projeto_cafe_final.ipynb      
+├── Docs/
+│   ├── Pitch - Do Grao a Xicara com IA.mp4   
+│   ├── Relatório
+│   └── Slides café.pdf           
+├── archive/
+│   └── arabica_data_cleaned.csv      
+├── imagens/                          
 ├── modelos/
-│   ├── random_forest_cafe.joblib  
-│   └── info_modelo.json            
-├── Relatorio.pdf         
-├── pitch.mp4                 
-├── requirements.txt           
+│   ├── random_forest_cafe.joblib     
+│   └── info_modelo.json             
+├── requirements.txt                  
 └── README.md
 ```
 
@@ -72,7 +95,7 @@ Comparação dos experimentos na validação (AUC média):
 **Coffee Quality Database**, com avaliações de cafés arábica feitas pelo Coffee Quality Institute (coletadas em janeiro de 2018).
 
 - 1.311 cafés de 36 países, dos quais 258 (cerca de 20%) são excelentes.
-- Arquivo usado: `arabica_data_cleaned.csv`.
+- Arquivo usado: `arabica_data_cleaned.csv` (há uma cópia na pasta [`archive/`](archive/)).
 - Repositório da base e descrição das colunas: https://github.com/jldbc/coffee-quality-database
 - Base no Kaggle: https://www.kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi
 
@@ -86,9 +109,8 @@ url = "https://raw.githubusercontent.com/jldbc/coffee-quality-database/master/da
 
 ### Opção 1: Google Colab (mais fácil)
 
-1. Abra o [Google Colab](https://colab.research.google.com/) e vá em **Arquivo > Abrir notebook > GitHub**.
-2. Cole o link deste repositório e abra o `Projeto_cafe_final.ipynb`.
-3. Vá em **Ambiente de execução > Executar tudo**.
+1. Clique no botão **Abrir no Colab** no topo desta página.
+2. Vá em **Ambiente de execução > Executar tudo**.
 
 Não precisa de GPU. O notebook roda inteiro em poucos minutos.
 
@@ -96,8 +118,8 @@ Não precisa de GPU. O notebook roda inteiro em poucos minutos.
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
-cd SEU-REPOSITORIO
+git clone https://github.com/Ysabellyysa/Trabalho-Final-Bootcamp-Aprendizado-de-M-quina.git
+cd Trabalho-Final-Bootcamp-Aprendizado-de-M-quina
 
 # 2. (Opcional) Crie um ambiente virtual
 python -m venv venv
@@ -107,10 +129,12 @@ source venv/bin/activate        # no Windows: venv\Scripts\activate
 pip install -r requirements.txt
 
 # 4. Abra o notebook
-jupyter notebook Projeto_cafe_final.ipynb
+jupyter notebook "notebook projeto/Projeto_cafe_final.ipynb"
 ```
 
 ### Usar o modelo já treinado (sem treinar de novo)
+
+Rode a partir da pasta principal do repositório:
 
 ```python
 import json
@@ -138,7 +162,11 @@ print("Sugestão:", "provar primeiro" if chance >= info["corte"] else "prioridad
 print("Aviso: esta estimativa não substitui a prova de xícara.")
 ```
 
-No notebook, a função `avaliar_cafe()` faz o mesmo e ainda mostra os fatores do SHAP que mais pesaram para aquele lote.
+No notebook, a função `avaliar_cafe()` faz o mesmo e ainda mostra os fatores do SHAP que mais pesaram para aquele lote:
+
+<div align="center">
+<img src="imagens/12_tela_resultado.png" alt="Tela de resultado de um lote" width="480">
+</div>
 
 ## Como o projeto foi feito
 
@@ -163,6 +191,10 @@ No notebook, a função `avaliar_cafe()` faz o mesmo e ainda mostra os fatores d
 - **Valores faltantes:** de 11% a 20% em cor, altitude, variedade e processamento, tratados como "Desconhecido".
 - **Países novos:** no Brasil a ordenação funcionou (AUC 0,744), mas o corte de 0,45 gerou muitos alarmes falsos. Para um país novo, o corte precisaria ser ajustado.
 - O modelo é uma **triagem** e **não substitui a prova de xícara**.
+
+## Tecnologias
+
+Python · pandas · NumPy · Matplotlib · Seaborn · scikit-learn · Keras · XGBoost · SHAP · joblib
 
 ## 📚 Referências
 
