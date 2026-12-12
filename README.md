@@ -11,7 +11,7 @@ Autora: **Marya Ysabella Colatino de Souza**
 
 [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Ysabellyysa/Trabalho-Final-Bootcamp-Aprendizado-de-M-quina/blob/main/notebook%20projeto/Projeto_cafe_final.ipynb)
 
-> ⚠️ **Aviso:** este modelo é uma **triagem** para ajudar o produtor a decidir quais lotes mandar primeiro para a prova de xícara. A estimativa **não substitui a prova nem o provador certificado**.
+> **Aviso:** este modelo é uma **triagem** para ajudar o produtor a decidir quais lotes mandar primeiro para a prova de xícara. A estimativa **não substitui a prova nem o provador certificado**.
 
 ---
 
@@ -28,7 +28,7 @@ Este projeto treina um modelo que usa **só o que se sabe antes da prova** (paí
 
 ## Pitch, relatório e slides
 
--  **Vídeo do pitch (2:58):** [Docs/Pitch - Do Grao a Xicara com IA.mp4](Docs/Pitch%20-%20Do%20Grao%20a%20Xicara%20com%20IA.mp4)
+-  **Vídeo do pitch ** [Docs/Pitch - Do Grao a Xicara com IA.mp4](Docs/Pitch%20-%20Do%20Grao%20a%20Xicara%20com%20IA.mp4)
 - **Relatório:** [Docs/Relatório 29 - Trabalho Final do Bootcamp](Docs/Relat%C3%B3rio%2029%20-%20Trabalho%20Final%20do%20Bootcamp%3A%20monte%20voc%C3%AA%20mesmo%20%28III%29.pdf)
 - **Slides:** [Docs/Slides café.pdf](Docs/Slides%20caf%C3%A9.pdf)
 - **Notebook:** [notebook projeto/Projeto_cafe_final.ipynb](notebook%20projeto/Projeto_cafe_final.ipynb)
@@ -132,42 +132,6 @@ pip install -r requirements.txt
 jupyter notebook "notebook projeto/Projeto_cafe_final.ipynb"
 ```
 
-### Usar o modelo já treinado (sem treinar de novo)
-
-Rode a partir da pasta principal do repositório:
-
-```python
-import json
-import joblib
-import pandas as pd
-
-modelo = joblib.load("modelos/random_forest_cafe.joblib")
-info = json.load(open("modelos/info_modelo.json", encoding="utf-8"))
-
-cafe = pd.DataFrame([{
-    "Country.of.Origin": "Ethiopia",
-    "Variety": "Other",
-    "Processing.Method": "Washed / Wet",
-    "Color": "Green",
-    "altitude_mean_meters": 1900,
-    "Moisture": 0.10,
-    "Category.One.Defects": 0,
-    "Category.Two.Defects": 2,
-    "Quakers": 0,
-}])
-
-chance = modelo.predict_proba(cafe)[0, 1]
-print(f"Chance de ser excelente: {chance:.0%}")
-print("Sugestão:", "provar primeiro" if chance >= info["corte"] else "prioridade menor na fila")
-print("Aviso: esta estimativa não substitui a prova de xícara.")
-```
-
-No notebook, a função `avaliar_cafe()` faz o mesmo e ainda mostra os fatores do SHAP que mais pesaram para aquele lote:
-
-<div align="center">
-<img src="imagens/12_tela_resultado.png" alt="Tela de resultado de um lote" width="480">
-</div>
-
 ## Como o projeto foi feito
 
 1. **Montagem da base:** seleção só das colunas conhecidas antes da prova. A nota total vira a resposta: 1 se for 84 ou mais, 0 se não for.
@@ -184,7 +148,7 @@ No notebook, a função `avaliar_cafe()` faz o mesmo e ainda mostra os fatores d
 6. **Teste final:** o Random Forest foi treinado de novo com treino e validação juntos e avaliado no teste uma única vez.
 7. **Análise:** SHAP, bootstrap, teste no Brasil, versões com e sem país, demonstração do vazamento, árvore rasa com regras simples e comparação com o artigo de referência.
 
-## ⚠️ Limitações
+## Limitações
 
 - **Base pequena e antiga:** são só 1.311 cafés, de 2018, e o teste tem só 36 excelentes. Por isso os intervalos de confiança são largos.
 - **O país ainda pesa muito:** um modelo só com o país já chega a AUC de 0,708.
