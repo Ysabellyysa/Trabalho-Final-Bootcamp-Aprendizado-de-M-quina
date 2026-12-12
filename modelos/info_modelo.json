@@ -1,0 +1,22 @@
+{
+  "corte": 0.45,
+  "colunas_numericas": [
+    "altitude_mean_meters",
+    "Moisture",
+    "Category.One.Defects",
+    "Category.Two.Defects",
+    "Quakers"
+  ],
+  "colunas_texto": [
+    "Country.of.Origin",
+    "Variety",
+    "Processing.Method",
+    "Color"
+  ],
+  "resultado_teste": {
+    "AUC": 0.777,
+    "F1-macro": 0.662,
+    "Recall": 0.583,
+    "Precisão": 0.42
+  }
+}
