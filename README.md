@@ -29,7 +29,7 @@ Este projeto treina um modelo que usa **só o que se sabe antes da prova** (paí
 ## Pitch, relatório e slides
 
 - **Vídeo do pitch:** [Docs/Pitch - Do Grao a Xicara com IA.mp4](Docs/Pitch%20-%20Do%20Grao%20a%20Xicara%20com%20IA.mp4)
-- **Relatório:** [Docs/Relatório 29 - Trabalho Final do Bootcamp](Docs/Relat%C3%B3rio%2029%20-%20Trabalho%20Final%20do%20Bootcamp%3A%20monte%20voc%C3%AA%20mesmo%20%28III%29.pdf)
+- **Relatório:** [Docs/Relatório 29 - Trabalho Final do Bootcamp](https://github.com/Ysabellyysa/Trabalho-Final-Bootcamp-Aprendizado-de-M-quina/blob/1924964c06e065a9790c50d1e29a1ceaace39af7/Docs/Relat%C3%B3rio%2029%20-%20Trabalho_Final_do_bootcamp_monte_voce_mesmo.pdf)
 - **Slides:** [Docs/Slides café.pdf](Docs/Slides%20caf%C3%A9.pdf)
 - **Notebook:** [notebook projeto/Projeto_cafe_final.ipynb](notebook%20projeto/Projeto_cafe_final.ipynb)
 
